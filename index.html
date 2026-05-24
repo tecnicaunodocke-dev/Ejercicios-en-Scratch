@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventuras Scratch - Guías Interactivas de Programación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Background decorative bubbles -->
+    <div class="bg-gradient-decoration">
+        <div class="bg-bubble-1"></div>
+        <div class="bg-bubble-2"></div>
+    </div>
+
+    <!-- Canvas for Confetti effects -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside>
+            <div>
+                <div class="logo-container">
+                    <div class="logo-icon">S</div>
+                    <div class="logo-text">
+                        <h1>Scratch</h1>
+                        <span>Aventuras Pro</span>
+                    </div>
+                </div>
+
+                <nav>
+                    <ul>
+                        <li>
+                            <a href="#" class="nav-item active" data-target="dashboard">
+                                <span class="nav-item-icon">📊</span> Panel de Control
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-target="lvl1">
+                                <span class="nav-item-icon">🚀</span> Nivel 1: Astronauta
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-target="lvl2">
+                                <span class="nav-item-icon">👻</span> Nivel 2: Laberinto
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-target="lvl3">
+                                <span class="nav-item-icon">🍩</span> Nivel 3: Donuts
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-target="lvl4">
+                                <span class="nav-item-icon">🏓</span> Nivel 4: Space Pong
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-target="lvl5">
+                                <span class="nav-item-icon">👾</span> Nivel 5: Invasores
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="theme-toggle-btn" id="theme-toggle">🌙 Modo Oscuro</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main>
+            
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view-panel dashboard-view">
+                <header>
+                    <div class="header-title">
+                        <h2>¡Hola, Programador/a! 👋</h2>
+                        <p>Elige una misión y comienza a programar tu juego en Scratch hoy mismo.</p>
+                    </div>
+                    <div class="user-progress-badge">
+                        <span>🏆 Mi Progreso:</span>
+                        <span id="total-progress-percentage">0% completado</span>
+                    </div>
+                </header>
+
+                <!-- Welcome/Banner Card -->
+                <div class="welcome-card">
+                    <div class="welcome-card-content">
+                        <h3>Aprende Scratch jugando</h3>
+                        <p>Sigue las guías paso a paso, completa las trivias interactivas al final de cada misión y gana medallas virtuales. ¡El código es tu superpoder!</p>
+                        <button class="welcome-cta" onclick="document.querySelector('.level-card.lvl-1').click()">🚀 Comenzar Misión 1</button>
+                    </div>
+                    <!-- Silhouette decor -->
+                    <div class="welcome-decoration">
+                        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M100 0C44.77 0 0 44.77 0 100s44.77 100 100 100 100-44.77 100-100S155.23 0 100 0zm0 180c-44.11 0-80-35.89-80-80s35.89-80 80-80 80 35.89 80 80-35.89 80-80 80z" fill="white" fill-opacity="0.1"/>
+                            <path d="M100 40c-33.14 0-60 26.86-60 60s26.86 60 60 60 60-26.86 60-60-26.86-60-60-60zm0 100c-22.09 0-40-17.91-40-40s17.91-40 40-40 40 17.91 40 40-17.91 40-40 40z" fill="white" fill-opacity="0.15"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Levels Grid -->
+                <div class="levels-grid">
+                    
+                    <!-- Level 1 Card -->
+                    <div class="level-card lvl-1" data-level="lvl1">
+                        <div>
+                            <span class="level-badge">Nivel 1 • Principiante</span>
+                            <h4>El Gato Astronauta</h4>
+                            <p>¡Ayuda a nuestro famoso felino a flotar, girar y rebotar en la inmensidad del espacio exterior usando bucles y eventos simples!</p>
+                        </div>
+                        <div class="level-footer">
+                            <div class="level-progress-bar">
+                                <div class="level-progress-fill"></div>
+                            </div>
+                            <button class="level-btn">➔</button>
+                        </div>
+                    </div>
+
+                    <!-- Level 2 Card -->
+                    <div class="level-card lvl-2" data-level="lvl2">
+                        <div>
+                            <span class="level-badge">Nivel 2 • Intermedio</span>
+                            <h4>El Laberinto Embrujado</h4>
+                            <p>Controla un simpático fantasmita, esquiva paredes de colores y descubre la llave mágica usando condicionales y sensores.</p>
+                        </div>
+                        <div class="level-footer">
+                            <div class="level-progress-bar">
+                                <div class="level-progress-fill"></div>
+                            </div>
+                            <button class="level-btn">➔</button>
+                        </div>
+                    </div>
+
+                    <!-- Level 3 Card -->
+                    <div class="level-card lvl-3" data-level="lvl3">
+                        <div>
+                            <span class="level-badge">Nivel 3 • Avanzado</span>
+                            <h4>Lluvia de Donuts</h4>
+                            <p>¡El cielo está cayendo comida deliciosa! Programa un plato inteligente para atrapar donuts usando variables, clones y lógica de física rápida.</p>
+                        </div>
+                        <div class="level-footer">
+                            <div class="level-progress-bar">
+                                <div class="level-progress-fill"></div>
+                            </div>
+                            <button class="level-btn">➔</button>
+                        </div>
+                    </div>
+
+                    <!-- Level 4 Card -->
+                    <div class="level-card lvl-4" data-level="lvl4">
+                        <div>
+                            <span class="level-badge" style="background: rgba(153, 102, 255, 0.15); color: var(--scratch-looks);">Nivel 4 • Experto</span>
+                            <h4>Ping Pong Espacial</h4>
+                            <p>¡Crea el clásico juego arcade de rebotes! Diseña una paleta móvil, una pelota de física rápida y lleva el control del puntaje y el récord.</p>
+                        </div>
+                        <div class="level-footer">
+                            <div class="level-progress-bar">
+                                <div class="level-progress-fill"></div>
+                            </div>
+                            <button class="level-btn">➔</button>
+                        </div>
+                    </div>
+
+                    <!-- Level 5 Card -->
+                    <div class="level-card lvl-5" data-level="lvl5">
+                        <div>
+                            <span class="level-badge" style="background: rgba(89, 192, 89, 0.15); color: var(--scratch-operators);">Nivel 5 • Maestro</span>
+                            <h4>Invasores Galácticos</h4>
+                            <p>¡Programa un shooter espacial completo! Mueve una nave espacial, dispara rayos láser con clones y destruye aliens invasores mediante mensajería avanzada.</p>
+                        </div>
+                        <div class="level-footer">
+                            <div class="level-progress-bar">
+                                <div class="level-progress-fill"></div>
+                            </div>
+                            <button class="level-btn">➔</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Level 1 View: El Gato Astronauta -->
+            <section id="lvl1" class="view-panel exercise-view">
+                <div class="exercise-main-content">
+                    
+                    <div class="back-btn-container">
+                        <button class="back-btn">⬅ Volver al Panel</button>
+                    </div>
+
+                    <div class="exercise-header">
+                        <img src="./assets/gato_astronauta.png" class="exercise-header-image" alt="Gato Astronauta">
+                        <div class="exercise-header-text">
+                            <span class="level-badge" style="background: rgba(76, 151, 255, 0.15); color: var(--scratch-motion);">Misión 1 • Básico</span>
+                            <h3>El Gato Astronauta</h3>
+                            <p>Aprende las bases de la animación en Scratch: cómo mover objetos de forma infinita, hacerlos rebotar y rotar libremente por la pantalla estrellada.</p>
+                            <div class="exercise-meta-info">
+                                <span class="meta-pill">⏱ 20 minutos</span>
+                                <span class="meta-pill">🎮 Temas: Movimiento, Eventos y Bucles</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Steps -->
+                    <div class="step-card" data-step="step1">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 1</span>
+                            <h5>¡Elige tu escenario espacial!</h5>
+                            <p>Para que nuestro gato se sienta en el espacio, necesitamos cambiar el aburrido fondo blanco de Scratch.</p>
+                            <p><strong>Cómo hacerlo:</strong> Ve a la esquina inferior derecha de Scratch, haz clic en el botón redondo azul de <strong>Elige un fondo</strong> 🌄 y busca el fondo llamado <strong>"Stars"</strong> o <strong>"Space"</strong>. ¡Tu pantalla se llenará de hermosas estrellas!</p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step2">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 2</span>
+                            <h5>Viste al Gato de Astronauta</h5>
+                            <p>¡El gato oficial de Scratch necesita su traje espacial! Modificaremos su disfraz.</p>
+                            <p><strong>Cómo hacerlo:</strong> Selecciona el objeto del gato, ve a la pestaña de <strong>Disfraces</strong> en la esquina superior izquierda. Usa la herramienta de dibujo (el círculo ⭕) y dibuja una pecera transparente alrededor de su cabeza como casco, o agrégale estrellas doradas en su pelaje con el pincel. ¡Usa tu creatividad!</p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step3">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 3</span>
+                            <h5>¡Haz que se mueva infinitamente!</h5>
+                            <p>Ahora programaremos el primer código. Haremos que el gato vuele recto y, si choca contra el borde de la pantalla, que rebote para no perderse en el espacio infinito.</p>
+                            <p><strong>Arma este código en tu Scratch:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block sb-events">al hacer clic en <span class="sb-input-select">🟢 bandera verde</span></div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">por siempre</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-motion">mover <span class="sb-input">10</span> pasos</div>
+                                        <div class="scratch-block sb-motion">si toca un borde, rebotar</div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                            <p><em>¿Qué pasa cuando presionas la bandera verde? ¡Tu gato vuela de lado a lado sin parar!</em></p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step4">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 4</span>
+                            <h5>¡Haz que gire como un astronauta sin gravedad!</h5>
+                            <p>En el espacio no hay gravedad, por lo que el gato debería dar vueltas flotando con estilo.</p>
+                            <p><strong>Agrega este bloque dentro del bucle en tu código:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">por siempre</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-motion">mover <span class="sb-input">10</span> pasos</div>
+                                        <div class="scratch-block sb-motion">si toca un borde, rebotar</div>
+                                        <div class="scratch-block sb-motion">girar ↻ <span class="sb-input">5</span> grados</div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                            <p>¡Listo! Haz clic en la bandera verde. Tu gato ahora flota, gira elegantemente y rebota por toda la pantalla estelar.</p>
+                        </div>
+                    </div>
+
+                    <!-- Trivia Section -->
+                    <div class="trivia-container">
+                        <h4>🧠 Cuestionario de la Misión 1</h4>
+                        <p>Demuestra lo que has aprendido respondiendo esta pregunta:</p>
+                        <div class="trivia-card" data-correct="2">
+                            <p class="trivia-question">¿Cuál es la función del bloque "por siempre"?</p>
+                            <div class="trivia-options">
+                                <button class="trivia-option">Mueve el objeto 10 pasos a la derecha.</button>
+                                <button class="trivia-option">Hace que el objeto rebote una sola vez cuando toca el borde.</button>
+                                <button class="trivia-option">Repite de manera infinita todos los bloques que se coloquen dentro de él.</button>
+                                <button class="trivia-option">Detiene toda la ejecución de los códigos del juego.</button>
+                            </div>
+                            <div class="trivia-feedback"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Level 1 Sidebar -->
+                <div class="exercise-sidebar">
+                    <div class="progress-panel">
+                        <div class="progress-header">
+                            <h4>Tu Misión 1</h4>
+                            <span class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Marca las casillas a medida que programes en tu Scratch.</p>
+                    </div>
+
+                    <div class="challenges-panel">
+                        <h4>⚡ Desafíos de Nivel 1</h4>
+                        <div class="challenge-item">
+                            <span class="challenge-icon">⭐</span>
+                            <div class="challenge-text">
+                                <h6>Gatito súper sónico</h6>
+                                <p>Intenta cambiar el número dentro del bloque "mover" de 10 a 20. ¿Qué le pasa a la velocidad del gato?</p>
+                            </div>
+                        </div>
+                        <div class="challenge-item">
+                            <span class="challenge-icon">🌟</span>
+                            <div class="challenge-text">
+                                <h6>Efecto galáctico</h6>
+                                <p>Busca en los bloques morados de <strong>Apariencia</strong> el bloque "cambiar efecto color por 25" y ponlo dentro del bucle. ¡Tu gato cambiará de color mágicamente mientras flota!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Level 2 View: El Laberinto Embrujado -->
+            <section id="lvl2" class="view-panel exercise-view">
+                <div class="exercise-main-content">
+                    
+                    <div class="back-btn-container">
+                        <button class="back-btn">⬅ Volver al Panel</button>
+                    </div>
+
+                    <div class="exercise-header">
+                        <img src="./assets/laberinto_fantasma.png" class="exercise-header-image" alt="Laberinto Embrujado">
+                        <div class="exercise-header-text">
+                            <span class="level-badge" style="background: rgba(255, 191, 0, 0.15); color: var(--scratch-events);">Misión 2 • Intermedio</span>
+                            <h3>El Laberinto Embrujado</h3>
+                            <p>¡Aprende lógica condicional de verdad! Controla a un fantasma con el teclado, detecta colisiones con paredes de colores y alcanza la meta.</p>
+                            <div class="exercise-meta-info">
+                                <span class="meta-pill">⏱ 30 minutos</span>
+                                <span class="meta-pill">🎮 Temas: Condicionales (Si entonces), Teclado y Sensores</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Steps -->
+                    <div class="step-card" data-step="step1">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 1</span>
+                            <h5>Dibuja o elige tu Laberinto</h5>
+                            <p>Crearemos el tablero de juego. Necesitamos paredes de un color sólido muy claro (por ejemplo, rojo o negro puro).</p>
+                            <p><strong>Cómo hacerlo:</strong> Selecciona el <strong>Escenario</strong>, ve a la pestaña <strong>Fondos</strong>, elige el pincel 🖌 o la línea ──, pon un grosor de 15, selecciona color 🔴 <strong>rojo brillante</strong> y dibuja unas 4 o 5 líneas largas que sirvan de paredes en un camino. Asegúrate de dejar un inicio a la izquierda y una salida a la derecha.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step2">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 2</span>
+                            <h5>Elige al Fantasma y la Llave</h5>
+                            <p>Borra el gato Scratch predeterminado y coloca tus nuevos sprites.</p>
+                            <p><strong>Cómo hacerlo:</strong> Haz clic en <strong>Elige un Objeto</strong> 🐱+ y busca el personaje <strong>"Ghost"</strong> (fantasmita) y una llave llamada <strong>"Key"</strong>. Coloca al fantasmita al inicio del laberinto y la llave al final. Cambia el tamaño del fantasma a <strong>30%</strong> en su casilla de tamaño para que quepa bien en tus caminos.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step3">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 3</span>
+                            <h5>Controla al Fantasma con las Flechas</h5>
+                            <p>Programaremos el movimiento del fantasmita para que responda inmediatamente cuando toques las flechas del teclado.</p>
+                            <p><strong>Arma este código dentro de tu Fantasma:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block sb-events">al hacer clic en <span class="sb-input-select">🟢 bandera verde</span></div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">por siempre</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-c-block">
+                                            <div class="scratch-c-block-top">si <span class="sb-input-block sb-sensing">¿tecla <span class="sb-input-select">flecha arriba</span> presionada?</span> entonces</div>
+                                            <div class="scratch-c-block-body">
+                                                <div class="scratch-block sb-motion">apuntar en dirección <span class="sb-input">0</span></div>
+                                                <div class="scratch-block sb-motion">mover <span class="sb-input">4</span> pasos</div>
+                                            </div>
+                                            <div class="scratch-c-block-bottom"></div>
+                                        </div>
+                                        <p style="margin: 4px 0; font-size: 0.8rem; opacity: 0.7;">(Repite esta estructura "si" para las flechas Abajo (180), Derecha (90) e Izquierda (-90))</p>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                            <p>¡Prueba con tu teclado! Tu fantasmita ahora se desplaza flotando por toda la pantalla.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step4">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 4</span>
+                            <h5>¡No toques las paredes rojas!</h5>
+                            <p>Si el fantasma atraviesa las paredes rojas, ¡sería trampa! Debemos detectar si toca la pared para regresarlo al inicio.</p>
+                            <p><strong>Agrega este condicional sensor dentro de tu bucle por siempre:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">si <span class="sb-input-block sb-sensing">¿tocando el color <span style="background-color: #ff0000; width:14px; height:14px; display:inline-block; border-radius:3px; border:1px solid white;"></span> ?</span> entonces</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-sound">iniciar sonido <span class="sb-input-select">Oops</span></div>
+                                        <div class="scratch-block sb-motion">ir a x: <span class="sb-input">-200</span> y: <span class="sb-input">130</span></div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                            <p><em>Nota: Recuerda cambiar las coordenadas "x" e "y" del bloque "ir a" por la posición exacta del inicio de tu laberinto.</em></p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step5">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 5</span>
+                            <h5>¡Encuentra la Llave Dorada!</h5>
+                            <p>Cuando el fantasma logre esquivar las paredes y tocar la llave, ¡el juego habrá terminado con una gran victoria!</p>
+                            <p><strong>Agrega este bloque al final del bucle "por siempre" en tu fantasma:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">si <span class="sb-input-block sb-sensing">¿tocando <span class="sb-input-select">Key</span>?</span> entonces</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-looks">decir <span class="sb-input">¡Has ganado la llave mágica!</span> por <span class="sb-input">3</span> segundos</div>
+                                        <div class="scratch-block sb-sound">iniciar sonido <span class="sb-input-select">Cheer</span></div>
+                                        <div class="scratch-block sb-control">detener <span class="sb-input-select">todos</span></div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                            <p>¡Increíble! Ahora tienes un juego de laberinto funcional y divertido. Intenta llegar a la llave sin chocar.</p>
+                        </div>
+                    </div>
+
+                    <!-- Trivia Section -->
+                    <div class="trivia-container">
+                        <h4>🧠 Cuestionario de la Misión 2</h4>
+                        <p>Demuestra lo que has aprendido respondiendo esta pregunta:</p>
+                        <div class="trivia-card" data-correct="0">
+                            <p class="trivia-question">Si quieres que un personaje ejecute una acción SOLO cuando ocurra un evento (como tocar un color), ¿qué bloque condicional debes usar?</p>
+                            <div class="trivia-options">
+                                <button class="trivia-option">El bloque "si &lt;condición&gt; entonces"</button>
+                                <button class="trivia-option">El bloque "por siempre"</button>
+                                <button class="trivia-option">El bloque "mover 10 pasos"</button>
+                                <button class="trivia-option">El bloque "crear clon de mí mismo"</button>
+                            </div>
+                            <div class="trivia-feedback"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Level 2 Sidebar -->
+                <div class="exercise-sidebar">
+                    <div class="progress-panel">
+                        <div class="progress-header">
+                            <h4>Tu Misión 2</h4>
+                            <span class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Marca las casillas a medida que programes en tu Scratch.</p>
+                    </div>
+
+                    <div class="challenges-panel">
+                        <h4>⚡ Desafíos de Nivel 2</h4>
+                        <div class="challenge-item">
+                            <span class="challenge-icon">🗝️</span>
+                            <div class="challenge-text">
+                                <h6>Llave giratoria</h6>
+                                <p>Haz que la llave dorada gire continuamente para que se vea más llamativa. (Pista: Usa un código independiente con un "por siempre" y "girar 2 grados").</p>
+                            </div>
+                        </div>
+                        <div class="challenge-item">
+                            <span class="challenge-icon">🦇</span>
+                            <div class="challenge-text">
+                                <h6>El murciélago guardián</h6>
+                                <p>Agrega un murciélago que se mueva solo de arriba a abajo. Si el fantasma toca al murciélago, ¡también debe volver al inicio!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Level 3 View: Lluvia de Donuts -->
+            <section id="lvl3" class="view-panel exercise-view">
+                <div class="exercise-main-content">
+                    
+                    <div class="back-btn-container">
+                        <button class="back-btn">⬅ Volver al Panel</button>
+                    </div>
+
+                    <div class="exercise-header">
+                        <img src="./assets/lluvia_donuts.png" class="exercise-header-image" alt="Lluvia de Donuts">
+                        <div class="exercise-header-text">
+                            <span class="level-badge" style="background: rgba(255, 171, 25, 0.15); color: var(--scratch-control);">Misión 3 • Avanzado</span>
+                            <h3>Lluvia de Donuts</h3>
+                            <p>Aprende técnicas profesionales: clonación infinita para generar oleadas de objetos, gravedad realista y almacenamiento de puntos mediante Variables.</p>
+                            <div class="exercise-meta-info">
+                                <span class="meta-pill">⏱ 45 minutos</span>
+                                <span class="meta-pill">🎮 Temas: Variables, Clones, Aleatoriedad y Gravedad</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Steps -->
+                    <div class="step-card" data-step="step1">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 1</span>
+                            <h5>Prepara los Actores del Juego</h5>
+                            <p>Necesitamos un fondo feliz, un tazón para recolectar y deliciosas donuts cayendo.</p>
+                            <p><strong>Cómo hacerlo:</strong>
+                                <br>1. Elige un fondo alegre, por ejemplo <strong>"Blue Sky"</strong>.
+                                <br>2. Añade un objeto de tazón buscando <strong>"Bowl"</strong>. Colócalo en la parte inferior de la pantalla.
+                                <br>3. Añade el objeto <strong>"Donut"</strong>. Ponlo arriba en el escenario.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step2">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 2</span>
+                            <h5>Mueve el Tazón usando el Mouse</h5>
+                            <p>Haremos que el tazón siga el movimiento del cursor de tu mouse por toda la pantalla usando el bloque clásico de <strong>Movimiento</strong>.</p>
+                            
+                            <p><strong>Cómo unir los bloques paso a paso:</strong></p>
+                            <p style="margin-left: 1rem; margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+                                🔵 1. Ve a la categoría azul de <strong>Movimiento</strong> y arrastra el bloque <strong>"apuntar hacia puntero del ratón"</strong>.
+                                <br>🔵 2. En la misma categoría azul de <strong>Movimiento</strong>, busca el bloque <strong>"mover 10 pasos"</strong>.
+                                <br>🔶 3. Coloca ambos bloques juntos dentro de un bloque naranja de control <strong>"por siempre"</strong>, justo debajo del sombrero de inicio <strong>"al presionar bandera verde"</strong>.
+                            </p>
+                            
+                            <p><strong>Arma este código en el objeto del tazón (Bowl):</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block sb-events">al presionar <span class="sb-input-select">🟢 bandera verde</span></div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">por siempre</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-motion">apuntar hacia <span class="sb-input-select">puntero del ratón</span></div>
+                                        <div class="scratch-block sb-motion">mover <span class="sb-input">10</span> pasos</div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                            <p>¡Listo! Haz clic en la bandera verde y desplaza tu ratón. El tazón se moverá y orientará de forma dinámica hacia tu cursor de manera veloz.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step3">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 3</span>
+                            <h5>La fábrica de clones de Donuts</h5>
+                            <p>No queremos programar 100 donuts a mano. Programaremos una única donut "madre" invisible que fabricará infinitas copias de sí misma (clones).</p>
+                            <p><strong>Programa este código en la Donut:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block sb-events">al hacer clic en <span class="sb-input-select">🟢 bandera verde</span></div>
+                                <div class="scratch-block sb-looks">esconder</div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">por siempre</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-control">crear clon de <span class="sb-input-select">mí mismo</span></div>
+                                        <div class="scratch-block sb-control">esperar <span class="sb-input">1</span> segundos</div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step4">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 4</span>
+                            <h5>Lógica del Clon y la Gravedad</h5>
+                            <p>Cada clon que nazca debe aparecer arriba en una posición horizontal al azar, mostrarse y empezar a caer suavemente hacia abajo.</p>
+                            <p><strong>Crea este nuevo bloque de código separado en tu Donut:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block sb-control">al comenzar como clon</div>
+                                <div class="scratch-block sb-motion">ir a x: <span class="sb-input-block sb-operators">número al azar entre <span class="sb-input">-220</span> y <span class="sb-input">220</span></span> y: <span class="sb-input">180</span></div>
+                                <div class="scratch-block sb-looks">mostrar</div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">repetir hasta que <span class="sb-input-block sb-operators"><span class="sb-input-block sb-sensing">¿tocando <span class="sb-input-select">borde</span>?</span> o <span class="sb-input-block sb-sensing">¿tocando <span class="sb-input-select">Bowl</span>?</span></span></div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-motion">sumar a y <span class="sb-input">-5</span></div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                                <p style="margin: 4px 0; font-size: 0.85rem; opacity: 0.7;">(Luego de caer, debemos decidir si sumamos puntos o desaparecemos:)</p>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">si <span class="sb-input-block sb-sensing">¿tocando <span class="sb-input-select">Bowl</span>?</span> entonces</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-sound">iniciar sonido <span class="sb-input-select">Pop</span></div>
+                                        <div class="scratch-block sb-variables">sumar a <span class="sb-input-select">Puntos</span> <span class="sb-input">1</span></div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                                <div class="scratch-block sb-control">eliminar este clon</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step5">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 5</span>
+                            <h5>Crea la Variable "Puntos"</h5>
+                            <p>¡El juego necesita recordar cuántas donuts has atrapado! Crearemos un marcador digital.</p>
+                            <p><strong>Cómo hacerlo:</strong>
+                                <br>1. Ve a la sección naranja de <strong>Variables</strong> en Scratch.
+                                <br>2. Haz clic en <strong>Crear una Variable</strong> y llámala <strong>"Puntos"</strong>. Asegúrate de que tenga el tick al lado para verse en pantalla.
+                                <br>3. Al principio del código principal de tu Donut (al presionar bandera verde), agrega el bloque para reiniciar el marcador:
+                                <div class="scratch-code-area" style="margin-top: 5px;">
+                                    <div class="scratch-block sb-variables">dar a <span class="sb-input-select">Puntos</span> el valor <span class="sb-input">0</span></div>
+                                </div>
+                            </p>
+                            <p>¡Tu juego de lluvia está completo! Las donuts caen del cielo de forma impredecible, sumas puntos al atraparlas y haces sonidos graciosos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Trivia Section -->
+                    <div class="trivia-container">
+                        <h4>🧠 Cuestionario de la Misión 3</h4>
+                        <p>Demuestra lo que has aprendido respondiendo esta pregunta:</p>
+                        <div class="trivia-card" data-correct="1">
+                            <p class="trivia-question">¿Cuál es el bloque que permite que los clones de Donuts desaparezcan de la pantalla una vez tocados para no llenar la memoria del juego?</p>
+                            <div class="trivia-options">
+                                <button class="trivia-option">El bloque "esconder"</button>
+                                <button class="trivia-option">El bloque "eliminar este clon"</button>
+                                <button class="trivia-option">El bloque "detener todos"</button>
+                                <button class="trivia-option">El bloque "sumar a y -5"</button>
+                            </div>
+                            <div class="trivia-feedback"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Level 3 Sidebar -->
+                <div class="exercise-sidebar">
+                    <div class="progress-panel">
+                        <div class="progress-header">
+                            <h4>Tu Misión 3</h4>
+                            <span class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Marca las casillas a medida que programes en tu Scratch.</p>
+                    </div>
+
+                    <div class="challenges-panel">
+                        <h4>⚡ Desafíos de Nivel 3</h4>
+                        <div class="challenge-item">
+                            <span class="challenge-icon">💥</span>
+                            <div class="challenge-text">
+                                <h6>Esquiva la manzana envenenada</h6>
+                                <p>Crea otro objeto (como una manzana roja) y cópiale el mismo código de la donut. Pero haz que si toca el tazón, ¡te reste 3 puntos!</p>
+                            </div>
+                        </div>
+                        <div class="challenge-item">
+                            <span class="challenge-icon">💨</span>
+                            <div class="challenge-text">
+                                <h6>Velocidad progresiva</h6>
+                                <p>Crea una variable llamada "Velocidad". Haz que empiece en -5 y aumente un poco cada vez que consigas 10 puntos. ¡Lluvia veloz!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Level 4 View: Ping Pong Espacial -->
+            <section id="lvl4" class="view-panel exercise-view">
+                <div class="exercise-main-content">
+                    
+                    <div class="back-btn-container">
+                        <button class="back-btn">⬅ Volver al Panel</button>
+                    </div>
+
+                    <div class="exercise-header">
+                        <img src="./assets/pingpong_espacial.png" class="exercise-header-image" alt="Ping Pong Espacial">
+                        <div class="exercise-header-text">
+                            <span class="level-badge" style="background: rgba(153, 102, 255, 0.15); color: var(--scratch-looks);">Misión 4 • Experto</span>
+                            <h3>Ping Pong Espacial</h3>
+                            <p>¡Programa un clásico videojuego arcade! Diseña una paleta deslizante, calcula el rebote de la pelota en ángulos físicos reales y crea variables de Puntaje y Récord.</p>
+                            <div class="exercise-meta-info">
+                                <span class="meta-pill">⏱ 35 minutos</span>
+                                <span class="meta-pill">🎮 Temas: Colisiones, Variables, Ángulos de Rebote y Récords</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Steps -->
+                    <div class="step-card" data-step="step1">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 1</span>
+                            <h5>Crea los Personajes y la Línea Roja</h5>
+                            <p>Necesitamos un fondo tecnológico, una pelota, una paleta y una línea de peligro en la base de la pantalla.</p>
+                            <p><strong>Cómo hacerlo:</strong>
+                                <br>1. Elige el fondo <strong>"Neon Tunnel"</strong> o <strong>"Nebula"</strong>.
+                                <br>2. Añade los objetos: <strong>"Paddle"</strong> (paleta verde) y <strong>"Ball"</strong> (pelota amarilla).
+                                <br>3. Busca o dibuja un objeto llamado <strong>"Line"</strong> (una fina línea roja horizontal) y colócala en el fondo, justo pegada al borde inferior de la pantalla. ¡Si la pelota toca esta línea perderás!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step2">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 2</span>
+                            <h5>Controla la Paleta con tu Mouse</h5>
+                            <p>La paleta debe deslizarse únicamente a la izquierda y derecha por la base de la pantalla, guiada por tu mouse.</p>
+                            <p><strong>Programa este código en el Paddle (Paleta):</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block sb-events">al presionar <span class="sb-input-select">🟢 bandera verde</span></div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">por siempre</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-motion">ir a x: <span class="sb-input-block sb-sensing">posición x del ratón</span> y: <span class="sb-input">-140</span></div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                            <p><em>Nota: Fijar la coordenada "y" en -140 asegura que la paleta solo se mueva de lado a lado y nunca flote hacia arriba.</em></p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step3">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 3</span>
+                            <h5>Configura el movimiento infinito de la Pelota</h5>
+                            <p>La pelota debe aparecer en el centro, apuntar en un ángulo inclinado y empezar a moverse rebotando en el techo y las paredes.</p>
+                            <p><strong>Programa este código inicial en la Pelota (Ball):</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block sb-events">al presionar <span class="sb-input-select">🟢 bandera verde</span></div>
+                                <div class="scratch-block sb-motion">ir a x: <span class="sb-input">0</span> y: <span class="sb-input">0</span></div>
+                                <div class="scratch-block sb-motion">apuntar en dirección <span class="sb-input">45</span></div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">por siempre</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-motion">mover <span class="sb-input">10</span> pasos</div>
+                                        <div class="scratch-block sb-motion">si toca un borde, rebotar</div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step4">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 4</span>
+                            <h5>Lógica de Rebote en la Paleta e incremento de Puntaje</h5>
+                            <p>Cuando la pelota choque con tu paleta, debe salir despedida hacia arriba en un ángulo aleatorio realista, reproducir un sonido y sumar un punto a tu marcador.</p>
+                            <p><strong>Crea las variables "Puntos" y "Récord" en la sección de Variables (naranja). Luego agrega esto dentro del "por siempre" de la Pelota:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">si <span class="sb-input-block sb-sensing">¿tocando <span class="sb-input-select">Paddle</span>?</span> entonces</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-motion">girar ↻ <span class="sb-input">180</span> grados</div>
+                                        <div class="scratch-block sb-motion">apuntar en dirección <span class="sb-input-block sb-operators">apuntar + número al azar entre <span class="sb-input">-20</span> y <span class="sb-input">20</span></span></div>
+                                        <div class="scratch-block sb-sound">iniciar sonido <span class="sb-input-select">Boing</span></div>
+                                        <div class="scratch-block sb-variables">sumar a <span class="sb-input-select">Puntos</span> <span class="sb-input">1</span></div>
+                                        <div class="scratch-block sb-motion">mover <span class="sb-input">12</span> pasos <span style="font-size:0.75rem; opacity:0.7;">(para evitar que se trabe)</span></div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step5">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 5</span>
+                            <h5>¡Peligro! Línea Roja y Registro del Récord</h5>
+                            <p>Si no logras atajar la pelota y esta choca con la línea roja, el juego terminará. Pero antes, comprobaremos si has superado el Récord histórico del juego.</p>
+                            <p><strong>Agrega este bloque al final del "por siempre" en tu Pelota:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">si <span class="sb-input-block sb-sensing">¿tocando <span class="sb-input-select">Line</span>?</span> entonces</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-c-block">
+                                            <div class="scratch-c-block-top">si <span class="sb-input-block sb-operators"><span class="sb-input-block sb-variables">Puntos</span> &gt; <span class="sb-input-block sb-variables">Récord</span></span> entonces</div>
+                                            <div class="scratch-c-block-body">
+                                                <div class="scratch-block sb-variables">dar a <span class="sb-input-select">Récord</span> el valor <span class="sb-input-block sb-variables">Puntos</span></div>
+                                                <div class="scratch-block sb-looks">decir <span class="sb-input">🏆 ¡NUEVO RÉCORD MÁXIMO!</span> por <span class="sb-input">2</span> segundos</div>
+                                            </div>
+                                            <div class="scratch-c-block-bottom"></div>
+                                        </div>
+                                        <div class="scratch-block sb-sound">iniciar sonido <span class="sb-input-select">Oops</span></div>
+                                        <div class="scratch-block sb-control">detener <span class="sb-input-select">todos</span></div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                            <p><em>¡Recuerda agregar al principio del código de la pelota el bloque "dar a Puntos el valor 0" al presionar bandera verde para limpiar tu puntuación actual en cada partida!</em></p>
+                        </div>
+                    </div>
+
+                    <!-- Trivia Section -->
+                    <div class="trivia-container">
+                        <h4>🧠 Cuestionario de la Misión 4</h4>
+                        <p>Demuestra lo que has aprendido respondiendo esta pregunta:</p>
+                        <div class="trivia-card" data-correct="1">
+                            <p class="trivia-question">¿Por qué es una buena práctica fijar la variable Récord comparándola con Puntos antes de detener el juego?</p>
+                            <div class="trivia-options">
+                                <button class="trivia-option">Porque si no lo hacemos, la pelota se moverá más lento en la siguiente partida.</button>
+                                <button class="trivia-option">Para guardar la puntuación más alta conseguida por cualquier jugador y desafiarlos a superarse.</button>
+                                <button class="trivia-option">Para borrar las variables de la memoria del computador automáticamente.</button>
+                                <button class="trivia-option">Para cambiar el color de la pelota cuando choque con la paleta.</button>
+                            </div>
+                            <div class="trivia-feedback"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Level 4 Sidebar -->
+                <div class="exercise-sidebar">
+                    <div class="progress-panel">
+                        <div class="progress-header">
+                            <h4>Tu Misión 4</h4>
+                            <span class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Marca las casillas a medida que programes en tu Scratch.</p>
+                    </div>
+
+                    <div class="challenges-panel">
+                        <h4>⚡ Desafíos de Nivel 4</h4>
+                        <div class="challenge-item">
+                            <span class="challenge-icon">📈</span>
+                            <div class="challenge-text">
+                                <h6>Velocidad de bola rápida</h6>
+                                <p>Crea una variable llamada "Velocidad" que empiece en 8. Cada vez que toches la paleta, sumale 0.5 a la velocidad para que sea más y más difícil.</p>
+                            </div>
+                        </div>
+                        <div class="challenge-item">
+                            <span class="challenge-icon">🔥</span>
+                            <div class="challenge-text">
+                                <h6>Efectos de estela</h6>
+                                <p>Crea clones temporales de la pelota que duren 0.2 segundos para simular una estela luminosa o fuego detrás de ella mientras vuela.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Level 5 View: Invasores Galácticos -->
+            <section id="lvl5" class="view-panel exercise-view">
+                <div class="exercise-main-content">
+                    
+                    <div class="back-btn-container">
+                        <button class="back-btn">⬅ Volver al Panel</button>
+                    </div>
+
+                    <div class="exercise-header">
+                        <img src="./assets/invasores_galacticos.png" class="exercise-header-image" alt="Invasores Galácticos">
+                        <div class="exercise-header-text">
+                            <span class="level-badge" style="background: rgba(89, 192, 89, 0.15); color: var(--scratch-operators);">Misión 5 • Maestro</span>
+                            <h3>Invasores Galácticos</h3>
+                            <p>¡Llegó la hora del gran desafío! Construye un videojuego estilo Space Invaders completo. Dispara láseres infinitos usando clones y maneja colisiones cruzadas mediante Mensajes.</p>
+                            <div class="exercise-meta-info">
+                                <span class="meta-pill">⏱ 50 minutos</span>
+                                <span class="meta-pill">🎮 Temas: Clonación Avanzada, Mensajería (Enviar mensaje) y Movimiento Complejo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Steps -->
+                    <div class="step-card" data-step="step1">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 1</span>
+                            <h5>Importa los Tres Actores del Espacio</h5>
+                            <p>Crearemos un clásico shooter espacial. Necesitamos una nave aliada, el láser y un ejército de aliens malvados cayendo.</p>
+                            <p><strong>Cómo hacerlo:</strong>
+                                <br>1. Elige un fondo estelar oscuro como <strong>"Galaxy"</strong> o <strong>"Nebula"</strong>.
+                                <br>2. Añade un objeto de nave espacial buscando <strong>"Rocketship"</strong>. Colócalo abajo al centro y cambia su tamaño a 40%.
+                                <br>3. Añade al alien enemigo buscando <strong>"Alien"</strong> o <strong>"Gobo"</strong> y pon su tamaño en 40%.
+                                <br>4. Dibuja un nuevo objeto 🎨: haz una línea verde brillante vertical muy pequeña de unos 15 píxeles de alto y llámala <strong>"Laser"</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step2">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 2</span>
+                            <h5>Mueve la Nave y genera los Disparos</h5>
+                            <p>Controlaremos la nave con las flechas del teclado y crearemos clones del láser cada vez que toques la barra espaciadora.</p>
+                            <p><strong>Programa estos dos códigos en la Nave (Rocketship):</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block sb-events">al presionar <span class="sb-input-select">🟢 bandera verde</span></div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">por siempre</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-c-block">
+                                            <div class="scratch-c-block-top">si <span class="sb-input-block sb-sensing">¿tecla <span class="sb-input-select">flecha derecha</span> presionada?</span> entonces</div>
+                                            <div class="scratch-c-block-body">
+                                                <div class="scratch-block sb-motion">sumar a x <span class="sb-input">8</span></div>
+                                            </div>
+                                            <div class="scratch-c-block-bottom"></div>
+                                        </div>
+                                        <div class="scratch-c-block" style="margin-top:0.25rem;">
+                                            <div class="scratch-c-block-top">si <span class="sb-input-block sb-sensing">¿tecla <span class="sb-input-select">flecha izquierda</span> presionada?</span> entonces</div>
+                                            <div class="scratch-c-block-body">
+                                                <div class="scratch-block sb-motion">sumar a x <span class="sb-input">-8</span></div>
+                                            </div>
+                                            <div class="scratch-c-block-bottom"></div>
+                                        </div>
+                                        <div class="scratch-c-block" style="margin-top:0.25rem;">
+                                            <div class="scratch-c-block-top">si <span class="sb-input-block sb-sensing">¿tecla <span class="sb-input-select">espacio</span> presionada?</span> entonces</div>
+                                            <div class="scratch-c-block-body">
+                                                <div class="scratch-block sb-control">crear clon de <span class="sb-input-select">Laser</span></div>
+                                                <div class="scratch-block sb-control">esperar <span class="sb-input">0.3</span> segundos <span style="font-size:0.75rem; opacity:0.7;">(para no disparar ráfagas infinitas)</span></div>
+                                            </div>
+                                            <div class="scratch-c-block-bottom"></div>
+                                        </div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step3">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 3</span>
+                            <h5>Lógica física de los Láseres disparados</h5>
+                            <p>El láser original estará oculto. Cuando se cree un clon, este irá a la posición de la nave, aparecerá y volará velozmente hacia arriba hasta perderse en el borde superior de la pantalla.</p>
+                            <p><strong>Programa este código en el Láser:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block sb-events">al presionar <span class="sb-input-select">🟢 bandera verde</span></div>
+                                <div class="scratch-block sb-looks">esconder</div>
+                            </div>
+                            <div class="scratch-code-area" style="margin-top:0.5rem;">
+                                <div class="scratch-block sb-control">al comenzar como clon</div>
+                                <div class="scratch-block sb-motion">ir a <span class="sb-input-select">Rocketship</span></div>
+                                <div class="scratch-block sb-looks">mostrar</div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">repetir hasta que <span class="sb-input-block sb-sensing">¿tocando <span class="sb-input-select">borde</span>?</span></div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-motion">sumar a y <span class="sb-input">12</span></div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                                <div class="scratch-block sb-control">eliminar este clon</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step4">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 4</span>
+                            <h5>Oleadas de Aliens descendiendo</h5>
+                            <p>Los aliens enemigos nacerán de forma infinita arriba en posiciones aleatorias y caerán lentamente hacia la Tierra como una invasión espacial.</p>
+                            <p><strong>Programa estos códigos en el Alien:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block sb-events">al presionar <span class="sb-input-select">🟢 bandera verde</span></div>
+                                <div class="scratch-block sb-looks">esconder</div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">por siempre</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-control">crear clon de <span class="sb-input-select">mí mismo</span></div>
+                                        <div class="scratch-block sb-control">esperar <span class="sb-input">1.5</span> segundos</div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                            <div class="scratch-code-area" style="margin-top:0.5rem;">
+                                <div class="scratch-block sb-control">al comenzar como clon</div>
+                                <div class="scratch-block sb-motion">ir a x: <span class="sb-input-block sb-operators">número al azar entre <span class="sb-input">-220</span> y <span class="sb-input">220</span></span> y: <span class="sb-input">180</span></div>
+                                <div class="scratch-block sb-looks">mostrar</div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">repetir hasta que <span class="sb-input-block sb-operators"><span class="sb-input-block sb-sensing">¿tocando <span class="sb-input-select">borde</span>?</span> o <span class="sb-input-block sb-sensing">¿tocando <span class="sb-input-select">Rocketship</span>?</span></span></div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-motion">sumar a y <span class="sb-input">-4</span></div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                                <div class="scratch-block sb-control">eliminar este clon</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card" data-step="step5">
+                        <div class="step-checkbox"></div>
+                        <div class="step-content">
+                            <span class="step-number">Paso 5</span>
+                            <h5>¡Colisiones cruzadas y Mensajes de explosión!</h5>
+                            <p>Para destruir a un alien cuando le pegue un láser, necesitamos enviar un mensaje general que comunique los objetos. Cuando el alien toque un láser, se destruirá, sumará puntos y mandará una alerta para borrar el láser también.</p>
+                            <p><strong>Modifica el código de caída del Alien agregando esta colisión con Láser:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">repetir hasta que <span class="sb-input-block sb-sensing">¿tocando ...?</span></div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-motion">sumar a y <span class="sb-input">-4</span></div>
+                                        <div class="scratch-c-block" style="margin-top:0.25rem;">
+                                            <div class="scratch-c-block-top">si <span class="sb-input-block sb-sensing">¿tocando <span class="sb-input-select">Laser</span>?</span> entonces</div>
+                                            <div class="scratch-c-block-body">
+                                                <div class="scratch-block sb-sound">iniciar sonido <span class="sb-input-select">Explosion</span></div>
+                                                <div class="scratch-block sb-events">enviar mensaje <span class="sb-input-select">¡Enemigo Destruido!</span></div>
+                                                <div class="scratch-block sb-variables">sumar a <span class="sb-input-select">Puntos</span> <span class="sb-input">1</span></div>
+                                                <div class="scratch-block sb-control">eliminar este clon</div>
+                                            </div>
+                                            <div class="scratch-c-block-bottom"></div>
+                                        </div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                            <p><strong>Y en el Láser, haz que desaparezca inmediatamente al recibir este mensaje:</strong></p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block sb-events">al recibir <span class="sb-input-select">¡Enemigo Destruido!</span></div>
+                                <div class="scratch-c-block">
+                                    <div class="scratch-c-block-top">si <span class="sb-input-block sb-sensing">¿tocando <span class="sb-input-select">Alien</span>?</span> entonces</div>
+                                    <div class="scratch-c-block-body">
+                                        <div class="scratch-block sb-control">eliminar este clon</div>
+                                    </div>
+                                    <div class="scratch-c-block-bottom"></div>
+                                </div>
+                            </div>
+                            <p>¡Espectacular! Ahora tienes un juego de naves espaciales y disparos totalmente jugable y sumamente profesional. ¡Prueba destruir a todos los invasores!</p>
+                        </div>
+                    </div>
+
+                    <!-- Trivia Section -->
+                    <div class="trivia-container">
+                        <h4>🧠 Cuestionario de la Misión 5</h4>
+                        <p>Demuestra lo que has aprendido respondiendo esta pregunta:</p>
+                        <div class="trivia-card" data-correct="0">
+                            <p class="trivia-question">¿Cuál es el principal beneficio de utilizar los bloques de "Enviar Mensaje" al colisionar objetos en Scratch?</p>
+                            <div class="trivia-options">
+                                <button class="trivia-option">Permitir que un objeto le avise a otro que ocurrió un evento para que actúe en consecuencia al mismo tiempo.</button>
+                                <button class="trivia-option">Hacer que los sprites cambien de disfraz automáticamente sin código.</button>
+                                <button class="trivia-option">Modificar el nombre del juego en la barra superior.</button>
+                                <button class="trivia-option">Conectar el juego a una base de datos externa en internet.</button>
+                            </div>
+                            <div class="trivia-feedback"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Level 5 Sidebar -->
+                <div class="exercise-sidebar">
+                    <div class="progress-panel">
+                        <div class="progress-header">
+                            <h4>Tu Misión 5</h4>
+                            <span class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Marca las casillas a medida que programes en tu Scratch.</p>
+                    </div>
+
+                    <div class="challenges-panel">
+                        <h4>⚡ Desafíos de Nivel 5</h4>
+                        <div class="challenge-item">
+                            <span class="challenge-icon">❤️</span>
+                            <div class="challenge-text">
+                                <h6>Sistema de Vidas</h6>
+                                <p>Crea una variable llamada "Vidas". Comienza en 3 y haz que si un alien toca el borde inferior o choca con la Nave, te reste 1 vida. Si llega a 0, ¡detén todo!</p>
+                            </div>
+                        </div>
+                        <div class="challenge-item">
+                            <span class="challenge-icon">🛸</span>
+                            <div class="challenge-text">
+                                <h6>Jefe Invasor</h6>
+                                <p>Programa un alien diferente mucho más grande y lento que requiera que le pegues 3 disparos antes de explotar por completo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
